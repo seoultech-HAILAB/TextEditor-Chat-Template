@@ -1,0 +1,35 @@
+:root {
+  --app-bg: #0b0d12;
+  --app-fg: #e7e9ee;
+  --app-muted: #9aa3b2;
+  --app-border: rgba(255, 255, 255, 0.08);
+
+  --pane-bg: #0f1320;
+  --bubble-user: #2a6df6;
+  --bubble-assistant: #171c2a;
+  --bubble-fg: #eef2ff;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
