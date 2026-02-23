@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+<img width="1509" height="853" alt="image" src="https://github.com/user-attachments/assets/48817c8b-e0e1-47c1-bbb2-5e9f2327813a" />
+
 ## Getting Started
 
 1) Add env vars:
