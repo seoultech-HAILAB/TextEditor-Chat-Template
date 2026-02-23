@@ -3,7 +3,7 @@
 import StarterKit from "@tiptap/starter-kit";
 import { EditorContent, useEditor } from "@tiptap/react";
 import Underline from "@tiptap/extension-underline";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import styles from "./EditorPane.module.css";
 
 type EditorPaneProps = {
@@ -13,6 +13,8 @@ type EditorPaneProps = {
 };
 
 export function EditorPane({ disabled = false, onContentChange, onSubmit }: EditorPaneProps) {
+  const [charCount, setCharCount] = useState(0);
+
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [StarterKit, Underline],
@@ -23,15 +25,17 @@ export function EditorPane({ disabled = false, onContentChange, onSubmit }: Edit
         class: `${styles.proseMirror} ProseMirror`,
       },
     },
+    onCreate({ editor }) {
+      const text = editor.getText();
+      setCharCount(text.length);
+      onContentChange({ text, html: editor.getHTML() });
+    },
     onUpdate({ editor }) {
-      onContentChange({ text: editor.getText(), html: editor.getHTML() });
+      const text = editor.getText();
+      setCharCount(text.length);
+      onContentChange({ text, html: editor.getHTML() });
     },
   });
-
-  useEffect(() => {
-    if (!editor) return;
-    onContentChange({ text: editor.getText(), html: editor.getHTML() });
-  }, [editor, onContentChange]);
 
   useEffect(() => {
     editor?.setEditable(!disabled);
@@ -42,7 +46,12 @@ export function EditorPane({ disabled = false, onContentChange, onSubmit }: Edit
       <header className={styles.header}>
         <div>
           <h2 className={styles.title}>Editor</h2>
-          <div className={styles.hint}>Editor content is not sent to chat.</div>
+          <div className={styles.metaRow}>
+            <div className={styles.hint}>Editor content is not sent to chat.</div>
+            <div className={styles.charCount} aria-label="Character count">
+              글자수: {charCount}
+            </div>
+          </div>
         </div>
         <div className={styles.headerActions}>
           <button

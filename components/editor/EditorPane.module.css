@@ -24,6 +24,18 @@
   color: var(--app-muted);
 }
 
+.metaRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.charCount {
+  font-size: 12px;
+  color: var(--app-muted);
+}
+
 .headerActions {
   display: flex;
   align-items: center;
